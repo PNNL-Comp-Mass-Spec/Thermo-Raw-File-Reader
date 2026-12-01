@@ -11,7 +11,7 @@ namespace RawFileReaderTests
     [TestFixture]
     public class ThermoScanDataTests
     {
-        // Ignore Spelling: Andro, Angiotensin, cid, ETciD, etd, EThcD, fst, Gimli, hcd, histone
+        // Ignore Spelling: Andro, Angiotensin, cid, CV, ETciD, etd, EThcD, fst, Gimli, hcd, histone
         // Ignore Spelling: LCQa, Legolas, lowdose, mnx, Orbitrap, QC_Mam, sa, Samwise, Thermo, Wrighton, XRawfile
         // Ignore Spelling: True True
 
@@ -517,7 +517,7 @@ namespace RawFileReaderTests
             Console.WriteLine(string.Format("{0}: {1} error log entries", rawFileName, errorLogEntries.Count));
 
             if (expectedEntryCount >= 0)
-                Assert.That(errorLogEntries.Count, Is.EqualTo(expectedEntryCount), "Error log entry count mismatch");
+                Assert.That(errorLogEntries, Has.Count.EqualTo(expectedEntryCount), "Error log entry count mismatch");
 
             SummarizeAcquisitionLogMessages(errorLogEntries);
         }
@@ -2434,6 +2434,11 @@ namespace RawFileReaderTests
         [TestCase("QCShew200uL.raw", 0)]
         [TestCase("Shew_246a_LCQa_15Oct04_Andro_0904-2_4-20.RAW", 5534)]
         [TestCase("Wrighton_MT2_SPE_200avg_240k_neg_330-380.raw", 10)]
+        /*
+        [TestCase(@"F:\Temp\Astral01\QC_Mam_25_01_OT2_r04_60SPD_3Th3ms_evosep02_20261012.raw", 122)]
+        [TestCase(@"F:\Temp\Astral01\QC_Mam_25_01_OT2_r07_60SPD_3Th3ms_evosep02_20261012.raw", 122)]
+        [TestCase(@"F:\Temp\Astral01\QC_Mam_25_01_OT2_r11_60SPD_3Th3ms_evosep02_20261012_20261013153027.raw", 123)]
+        */
         public void TestGetStatusLogEntries(string rawFileName, int expectedEntryCount)
         {
             var dataFile = GetRawDataFile(rawFileName);
@@ -2445,7 +2450,7 @@ namespace RawFileReaderTests
             Console.WriteLine(string.Format("{0}: {1} status log entries", rawFileName, statusLogEntries.Count));
 
             if (expectedEntryCount >= 0)
-                Assert.That(statusLogEntries.Count, Is.EqualTo(expectedEntryCount), "Status log entry count mismatch");
+                Assert.That(statusLogEntries, Has.Count.EqualTo(expectedEntryCount), "Status log entry count mismatch");
 
             SummarizeAcquisitionLogMessages(statusLogEntries);
         }
